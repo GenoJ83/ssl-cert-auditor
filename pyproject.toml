@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ssl-cert-auditor"
+version = "1.0.0"
+description = "X.509 certificate deep inspection CLI, cipher suite security scorer & SAN validator"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+cert-audit = "src.cli:main"
