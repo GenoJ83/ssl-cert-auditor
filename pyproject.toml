@@ -1,14 +1,40 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "ssl-cert-auditor"
-version = "1.0.0"
-description = "X.509 certificate deep inspection CLI, cipher suite security scorer & SAN validator"
+version = "1.1.0"
+description = "Zero-dependency X.509 certificate bundle & TLS posture auditor with SAN verification, expiry budgets, and SARIF 2.1.0 CI gate"
 readme = "README.md"
-requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Geno Joshua", email = "133131809+GenoJ83@users.noreply.github.com" }]
+requires-python = ">=3.10"
+keywords = ["ssl", "tls", "x509", "certificates", "security", "sarif", "cli", "python"]
 dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4.0", "pytest-cov>=4.1.0", "ruff>=0.6.0", "mypy>=1.10.0"]
 
 [project.scripts]
 cert-audit = "src.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+check_untyped_defs = true
