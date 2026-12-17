@@ -1,0 +1,22 @@
+[
+  {
+    "domain": "api.example.com",
+    "san_list": ["api.example.com", "*.api.example.com"],
+    "expiry_date": "2027-06-01",
+    "key_size": 256,
+    "key_algorithm": "ECDSA",
+    "signature_algorithm": "SHA256",
+    "issuer": "Let's Encrypt E5",
+    "cipher_suite": "TLS_AES_256_GCM_SHA384"
+  },
+  {
+    "domain": "legacy.example.com",
+    "san_list": ["other.example.com"],
+    "expiry_date": "2026-12-25",
+    "key_size": 1024,
+    "key_algorithm": "RSA",
+    "signature_algorithm": "SHA1",
+    "issuer": "self-signed",
+    "cipher_suite": "TLS_RSA_WITH_AES_128_CBC_SHA"
+  }
+]
